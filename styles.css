@@ -651,7 +651,9 @@ a:hover {
    ============================================================ */
 .events-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  /* auto-fill (non auto-fit): le colonne vuote restano, così le card
+     hanno sempre la larghezza "da 3 per riga" anche se sono 1 o 2 */
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 1.8rem;
 }
 
@@ -1495,7 +1497,7 @@ textarea.form-control {
 
 .past-events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 1.5rem;
 }
 
@@ -2104,11 +2106,10 @@ textarea.form-control {
   }
 }
 
-/* Griglia Card Eventi Trentino — card stessa larghezza delle altre, centrata se ce n'è una sola */
+/* Griglia Card Eventi Trentino — stessa larghezza fissa (3 per riga) degli altri eventi */
 #trentinoEventsContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 420px));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 1.8rem;
 }
 
@@ -2120,3 +2121,191 @@ textarea.form-control {
 
 
 
+
+/* ============================================================
+   SEZIONE VIDEO DEGLI INCONTRI
+   ============================================================ */
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.video-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  transition: var(--transition);
+}
+
+.video-card:hover {
+  border-color: rgba(247, 172, 52, 0.4);
+}
+
+.video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-card-elevated);
+}
+
+button.video-player {
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.video-thumb,
+.video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--bg-main);
+  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.7);
+  transition: var(--transition);
+}
+
+button.video-player:hover .video-play-icon,
+button.video-player:focus-visible .video-play-icon {
+  background: var(--amber-hover);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+button.video-player:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.video-player-pending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--bg-card-elevated) 100%);
+}
+
+.video-pending-logo {
+  width: 96px;
+  height: auto;
+  opacity: 0.85;
+}
+
+.video-pending-text {
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.video-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-title {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin: 0.4rem 0 0.8rem;
+}
+
+.video-summary {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.video-parts {
+  list-style: none;
+  counter-reset: part;
+  padding: 0;
+  margin: 0 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.video-part {
+  counter-increment: part;
+  position: relative;
+  padding-left: 2.2rem;
+}
+
+.video-part::before {
+  content: counter(part);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-part-speaker {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.video-part-role {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.video-part-text {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0.2rem 0 0;
+}
+
+.video-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 992px) {
+  .video-card {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 1.2rem;
+  }
+}

@@ -162,6 +162,47 @@ const PATTO_DATA = {
   ],
 
   // ------------------------------------------------------------
+  // VIDEO DEGLI INCONTRI
+  // I video NON stanno nel sito: si caricano su YouTube come
+  // "Non in elenco" e qui si incolla solo l'ID (la parte dopo
+  // "v=" nel link, es. https://www.youtube.com/watch?v=ABC123 -> "ABC123").
+  // Finché youtubeId è vuoto la card mostra "Video in arrivo".
+  // ------------------------------------------------------------
+  videos: [
+    {
+      id: "video-30nov",
+      youtubeId: "CNb6vuL1-84",
+      title: "Facciamo un patto? La registrazione dell'incontro",
+      date: "Lunedì 30 Novembre 2026",
+      category: "Incontro online",
+      summary: "La registrazione della serata online dedicata ai Patti Digitali: da dove nasce il movimento, come funziona il nostro patto e perché conviene aderire come intera annata già dalla prima primaria.",
+      parts: [
+        {
+          speaker: "Daniele Cuder",
+          role: "MEC (Udine) · Board Nazionale Patti Digitali",
+          text: "La nascita dei Patti Digitali, il Manifesto dell'educazione digitale e come le sue linee guida vengono recepite all'interno dei singoli patti."
+        },
+        {
+          speaker: "Andrea Gobbi",
+          role: "Referente del Patto Argentario · Comenius",
+          text: "Come è nato il nostro patto, i 6 pilastri, quello che abbiamo fatto finora e quello che faremo."
+        },
+        {
+          speaker: "Benedetta Bertolini",
+          role: "Organizzazione del Patto Argentario",
+          text: "Focus sulle classi prime della primaria: perché aderire tutti insieme come annata, per avere il tempo di costruire consapevolezza tra le famiglie che fra qualche anno affronteranno la scelta di posticipare lo smartphone."
+        }
+      ],
+      links: [
+        {
+          label: "Manifesto dell'educazione digitale (PDF)",
+          url: "https://pattidigitali.it/wp-content/uploads/2026/10/manifesto-generale-4.pdf"
+        }
+      ]
+    }
+  ],
+
+  // ------------------------------------------------------------
   // DICONO DI NOI (Rassegna Stampa)
   // ------------------------------------------------------------
   press: [

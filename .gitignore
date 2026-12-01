@@ -5,3 +5,6 @@ node_modules/
 *.log
 preview.png
 meetingMilanoPoster/
+
+# Video originali (pesanti): si pubblicano su YouTube, non nel repo
+video/

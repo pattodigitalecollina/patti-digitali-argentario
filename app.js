@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPastEventsPreview();
   renderNews("tutte");
   initNewsFilters();
+  renderVideos();
   renderPress();
   initPressModal();
   initContactForm();
@@ -530,3 +531,73 @@ window.selectPact = function(pactId) {
 
 
 
+
+// ------------------------------------------------------------
+// 8. Rendering Video degli Incontri
+// Il player YouTube si carica solo al clic (pagina più leggera,
+// nessun cookie YouTube finché non si preme play).
+// ------------------------------------------------------------
+function renderVideos() {
+  const container = document.getElementById("videoContainer");
+  if (!container || !PATTO_DATA || !PATTO_DATA.videos) return;
+
+  container.innerHTML = PATTO_DATA.videos.map(item => {
+    const ytId = (item.youtubeId || "").trim();
+    const playerHTML = ytId ? `
+      <button type="button" class="video-player video-player-ready" data-yt="${escapeHTML(ytId)}" aria-label="Guarda il video: ${escapeHTML(item.title)}">
+        <img src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="" loading="lazy" class="video-thumb">
+        <span class="video-play-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>
+        </span>
+      </button>
+    ` : `
+      <div class="video-player video-player-pending">
+        <img src="assets/logo_patto.png" alt="" class="video-pending-logo">
+        <span class="video-pending-text">Video in arrivo</span>
+      </div>
+    `;
+
+    const partsHTML = (item.parts || []).map(part => `
+      <li class="video-part">
+        <div class="video-part-speaker">${escapeHTML(part.speaker)}${part.role ? ` <span class="video-part-role">· ${escapeHTML(part.role)}</span>` : ''}</div>
+        <p class="video-part-text">${escapeHTML(part.text)}</p>
+      </li>
+    `).join("");
+
+    const linksHTML = (item.links || []).map(link => `
+      <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHTML(link.label)} ↗</a>
+    `).join("");
+
+    return `
+      <article class="video-card" id="${item.id}">
+        <div class="video-media">${playerHTML}</div>
+        <div class="video-body">
+          <div class="news-header">
+            <span class="news-badge">${escapeHTML(item.category)}</span>
+            <span class="news-date">${escapeHTML(item.date)}</span>
+          </div>
+          <h3 class="video-title">${escapeHTML(item.title)}</h3>
+          <p class="video-summary">${escapeHTML(item.summary)}</p>
+          ${partsHTML ? `<ol class="video-parts">${partsHTML}</ol>` : ''}
+          ${linksHTML ? `<div class="video-links">${linksHTML}</div>` : ''}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".video-player-ready").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&rel=0`;
+      iframe.title = btn.getAttribute("aria-label");
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube richiede il referrer (errore 153 senza)
+      iframe.className = "video-iframe";
+      const wrapper = document.createElement("div");
+      wrapper.className = "video-player";
+      wrapper.appendChild(iframe);
+      btn.replaceWith(wrapper);
+    });
+  });
+}
