@@ -255,7 +255,7 @@ const PATTO_DATA = {
       area: "Val di Cembra (Cembra Lisignago, Albiano, Giovo, Segonzano, Sover)",
       status: "Patto Attivo",
       description: "Comunità attiva con il Piano Giovani e la rassegna teatrale 'Aspettando lo smartphone, vado a teatro'.",
-      hasEvent: true
+      hasEvent: false
     },
     {
       id: "patto-gardolo-meano",
@@ -287,7 +287,7 @@ const PATTO_DATA = {
       area: "Vallagarina (Rovereto · IC Rovereto Nord e rete cittadina)",
       status: "Patto Attivo",
       description: "Comitato promotore e assemblee partecipate per l'attesa dello smartphone dopo i 14 anni.",
-      hasEvent: false
+      hasEvent: true
     },
     {
       id: "patto-pergine",
@@ -344,6 +344,24 @@ const PATTO_DATA = {
   // PROSSIMI EVENTI NELLA PROVINCIA DI TRENTO
   // ------------------------------------------------------------
   trentinoEvents: [
+    {
+      id: "ev-rovereto-22dic",
+      title: "Donna, oggi",
+      category: "Parità di genere",
+      initiative: "Casa delle donne e Centro Pace di Rovereto, con Patti Digitali Rovereto",
+      territory: "Rovereto",
+      locationBadge: "rovereto",
+      date: "Martedì 22 Dicembre 2026",
+      dateIso: "2026-12-22",
+      time: "Ore 20:00",
+      location: "Sala Filarmonica, Corso A. Rosmini 86, Rovereto",
+      summary: "Una serata sulla parità di genere, un viaggio attraverso le difficoltà della donna contemporanea: dal coniugare lavoro e famiglia all'istigazione alla misoginia del web. Modera Chiara Sighele (presidente della Casa delle donne). Intervengono Lucia Berardi (autrice di 'Ritratti in fuga'), Alessandra Bianchi (psicologa e psicoterapeuta), Sandra Dorigotti (presidente ALFID, Rete EducAzione per la Parità di Genere) e Karin Modesti (co-fondatrice dei Patti Digitali di Rovereto). Con intermezzi musicali e di danza a cura di giovani musiciste e musicisti del territorio.",
+      note: "Ingresso gratuito. Si consiglia di presentarsi 10 minuti prima dell'orario.",
+      posterImg: "assets/eventi_patti_trentino/donna_oggi.jpeg",
+      actionLabel: "Apri Locandina Ufficiale",
+      actionLink: "assets/eventi_patti_trentino/donna_oggi.jpeg",
+      isExternalEvent: true
+    },
     {
       id: "ev-cembra-28nov",
       title: "IT'S A MATCH! — Spettacolo Teatrale Ragazzi",
