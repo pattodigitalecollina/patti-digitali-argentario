@@ -240,61 +240,25 @@ const PATTO_DATA = {
   // 11 Patti Attivi + 1 In Avvio (Marzola)
   // ------------------------------------------------------------
   trentinoPacts: [
+    // Elenco allineato alla rete nazionale (pattidigitali.it › Patti avviati › Trentino › Trento),
+    // controllato il 18/12/2026: 12 patti + Marzola, in avvio. "url" è la pagina del patto sul sito nazionale.
     {
       id: "patto-argentario",
       name: "Patto Digitale Argentario · Comenius",
       area: "Trento Est (Cognola, Martignano, Montevaccino, San Donà, Villamontagna)",
       status: "Patto Attivo",
       description: "Il nostro patto di comunità: alleanza tra famiglie dell'IC Comenius, Circoscrizione Argentario, cooperative e realtà del territorio.",
+      url: "https://pattidigitali.it/argentario-comenius",
       isOurPact: true,
       hasEvent: false
     },
     {
-      id: "patto-cembra",
-      name: "Patti Digitali Val di Cembra",
-      area: "Val di Cembra (Cembra Lisignago, Albiano, Giovo, Segonzano, Sover)",
+      id: "patto-arco",
+      name: "Patto Digitale di Comunità Arco",
+      area: "Alto Garda (Comune di Arco)",
       status: "Patto Attivo",
-      description: "Comunità attiva con il Piano Giovani e la rassegna teatrale 'Aspettando lo smartphone, vado a teatro'.",
-      hasEvent: false
-    },
-    {
-      id: "patto-gardolo-meano",
-      name: "Patto Digitale Gardolo e Meano",
-      area: "Trento Nord (Circoscrizioni di Gardolo e Meano · IC Trento 7)",
-      status: "Patto Attivo",
-      description: "Comunità educante attiva tra scuola, consulta genitori e realtà associative territoriali.",
-      hasEvent: false
-    },
-    {
-      id: "patto-trento4",
-      name: "Patto Digitale Trento 4",
-      area: "Trento Sud (Madonna Bianca, Clarina, Casteller · IC Trento 4)",
-      status: "Patto Attivo",
-      description: "Tra le prime realtà promotrici a Trento, con linee guida condivise per famiglie e docenti.",
-      hasEvent: false
-    },
-    {
-      id: "patto-rotaliana",
-      name: "Patti Digitali Rotaliana Königsberg",
-      area: "Piana Rotaliana (Lavis, Mezzolombardo, Mezzocorona, Terre d'Adige, San Michele)",
-      status: "Patto Attivo",
-      description: "Patti territoriali promossi dal Distretto Famiglia con linee guida specifiche 0-6 e 6-14 anni.",
-      hasEvent: false
-    },
-    {
-      id: "patto-rovereto",
-      name: "Patti Digitali Rovereto",
-      area: "Vallagarina (Rovereto · IC Rovereto Nord e rete cittadina)",
-      status: "Patto Attivo",
-      description: "Comitato promotore e assemblee partecipate per l'attesa dello smartphone dopo i 14 anni.",
-      hasEvent: true
-    },
-    {
-      id: "patto-pergine",
-      name: "Patto Digitale Pergine Valsugana",
-      area: "Alta Valsugana (Pergine Valsugana · IC Pergine 1 e comunità)",
-      status: "Patto Attivo",
-      description: "Alleanza tra genitori, istituti scolastici e associazioni del territorio per il benessere digitale.",
+      description: "Adottato dal Comune di Arco con scuole e famiglie per posticipare lo smartphone dopo la seconda media.",
+      url: "https://pattidigitali.it/arco/",
       hasEvent: false
     },
     {
@@ -303,37 +267,95 @@ const PATTO_DATA = {
       area: "Bassa Valsugana (Borgo Valsugana, Scurelle, Castel Ivano, Tesino)",
       status: "Patto Attivo",
       description: "Patto territoriale integrato con la Comunità di Valle e le scuole della Bassa Valsugana.",
+      url: "https://pattidigitali.it/bassa-valsugana-tesino/",
       hasEvent: false
     },
     {
-      id: "patto-altogarda",
-      name: "Patto Digitale di Comunità Alto Garda",
-      area: "Alto Garda e Ledro (Arco, Riva del Garda e Distretto Famiglia)",
+      id: "patto-brentonico",
+      name: "Patto Digitale di Comunità Brentonico",
+      area: "Vallagarina (Altopiano di Brentonico)",
       status: "Patto Attivo",
-      description: "Adottato dal Comune di Arco con scuole e famiglie per posticipare lo smartphone dopo la seconda media.",
+      description: "Patto di comunità per le famiglie di infanzia, primaria e secondaria di primo grado dell'altopiano.",
+      url: "https://pattidigitali.it/brentonico/",
       hasEvent: false
     },
     {
-      id: "patto-fiemme",
-      name: "Patto Educativo Digitale Val di Fiemme",
-      area: "Val di Fiemme (Cavalese, Predazzo, Comunità Territoriale di Fiemme)",
+      id: "patto-civezzano",
+      name: "Patto Digitale Civezzano, Fornace e Albiano",
+      area: "Altopiano di Piné e dintorni (Civezzano, Fornace, Albiano)",
       status: "Patto Attivo",
-      description: "Rete territoriale promossa con l'Istituto La Rosa Bianca, pediatri e il portale pattodigitalefiemme.it.",
+      description: "Alleanza tra genitori, scuole e adulti educanti: smartphone non prima della fine della seconda media e regole condivise tra famiglie.",
+      url: "https://pattidigitali.it/civezzano-fornace-albiano",
       hasEvent: false
     },
     {
-      id: "patto-laghi",
-      name: "Patto Digitale Valle dei Laghi",
-      area: "Valle dei Laghi (Vezzano, Vallelaghi, Madruzzo, Cavedine)",
+      id: "patto-gardolo-meano",
+      name: "Patto Digitale Gardolo e Meano",
+      area: "Trento Nord (Circoscrizioni di Gardolo e Meano · IC Trento 7)",
       status: "Patto Attivo",
-      description: "Alleanza educativa tra famiglie e istituzioni della valle per promuovere alternative e vita all'aria aperta.",
+      description: "Comunità educante attiva tra scuola, consulta genitori e realtà associative territoriali.",
+      url: "https://pattidigitali.it/patto-digitale-di-gardolo-e-meano",
+      hasEvent: false
+    },
+    {
+      id: "patto-pergine",
+      name: "Patto Digitale Pergine Valsugana",
+      area: "Alta Valsugana (Pergine Valsugana · IC Pergine 1 e comunità)",
+      status: "Patto Attivo",
+      description: "Alleanza tra genitori, istituti scolastici e associazioni del territorio per il benessere digitale.",
+      url: "https://pattidigitali.it/pergine",
+      hasEvent: false
+    },
+    {
+      id: "patto-rotaliana",
+      name: "Patti Digitali Piana Rotaliana",
+      area: "Piana Rotaliana (Lavis, Mezzolombardo, Mezzocorona, Terre d'Adige, San Michele)",
+      status: "Patto Attivo",
+      description: "Patti territoriali promossi dal Distretto Famiglia con linee guida specifiche 0-6 e 6-14 anni.",
+      url: "https://pattidigitali.it/piana-rotaliana",
+      hasEvent: false
+    },
+    {
+      id: "patto-rovereto",
+      name: "Patti Digitali Rovereto",
+      area: "Vallagarina (Rovereto · IC Rovereto Nord e rete cittadina)",
+      status: "Patto Attivo",
+      description: "Comitato promotore e assemblee partecipate per l'attesa dello smartphone dopo i 14 anni.",
+      url: "https://pattidigitali.it/rovereto",
+      hasEvent: true
+    },
+    {
+      id: "patto-cembra",
+      name: "Patti Digitali Val di Cembra",
+      area: "Val di Cembra (Cembra Lisignago, Albiano, Giovo, Segonzano, Sover)",
+      status: "Patto Attivo",
+      description: "Comunità attiva con il Piano Giovani e la rassegna teatrale 'Aspettando lo smartphone, vado a teatro'.",
+      url: "https://pattidigitali.it/val-di-cembra",
+      hasEvent: false
+    },
+    {
+      id: "patto-rendena",
+      name: "Patto Digitale Val Rendena",
+      area: "Giudicarie (Val Rendena)",
+      status: "Patto Attivo",
+      description: "Due patti distinti, per la fascia 0-10 e per gli 11-14 anni, aperti anche a sanitari, sport e associazioni.",
+      url: "https://pattidigitali.it/val-rendena",
+      hasEvent: false
+    },
+    {
+      id: "patto-primiero",
+      name: "Patto Digitale Valli di Primiero, Vanoi e Mis",
+      area: "Primiero (Primiero San Martino di Castrozza, Canal San Bovo, Mezzano, Imer, Sagron Mis)",
+      status: "Patto Attivo",
+      description: "Patto di comunità per le famiglie di infanzia, primaria e secondaria delle tre valli.",
+      url: "https://pattidigitali.it/primiero-vanoi-mis/",
       hasEvent: false
     },
     {
       id: "patto-marzola",
       name: "Patto Digitale Marzola",
       area: "Collina Est & Vigolana (Povo, Villazzano, Vigolo Vattaro)",
-      status: "In Avvio", // L'UNICO IN AVVIO!
+      status: "In Avvio", // L'UNICO IN AVVIO! Non ha ancora una pagina su pattidigitali.it
       description: "Percorso in fase di costituzione per unire le comunità educanti dell'area Marzola e Altopiano della Vigolana.",
       isStarting: true,
       hasEvent: false

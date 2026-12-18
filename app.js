@@ -437,13 +437,29 @@ function renderTrentinoSection() {
       const isOur = pact.isOurPact ? 'is-our-pact' : '';
       const statusClass = pact.status === 'Patto Attivo' ? 'active' : 'starting';
 
-      return `
-        <article class="pact-item-card ${isOur}" id="card-${pact.id}" onclick="selectPact('${pact.id}')">
+      const inner = `
           <div class="pact-item-top">
             <h4 class="pact-item-name">${escapeHTML(pact.name)}</h4>
             <span class="pact-status-pill ${statusClass}">${escapeHTML(pact.status)}</span>
           </div>
           <div class="pact-item-area">📍 ${escapeHTML(pact.area)}</div>
+      `;
+
+      // Con url: la card apre la pagina del patto su pattidigitali.it.
+      if (pact.url) {
+        return `
+          <a class="pact-item-card pact-item-link ${isOur}" id="card-${pact.id}"
+             href="${escapeHTML(pact.url)}" target="_blank" rel="noopener noreferrer"
+             title="Apri la pagina del patto su pattidigitali.it"
+             onmouseenter="selectPact('${pact.id}', true)">
+            ${inner}
+            <div class="pact-item-more">Pagina del patto su pattidigitali.it ↗</div>
+          </a>
+        `;
+      }
+      return `
+        <article class="pact-item-card ${isOur}" id="card-${pact.id}" onclick="selectPact('${pact.id}')">
+          ${inner}
         </article>
       `;
     }).join("");
@@ -508,8 +524,15 @@ function renderTrentinoSection() {
   }
 }
 
+// Clic su un pin della mappa: evidenzia il patto e apre la sua pagina su pattidigitali.it (se c'è)
+window.openPact = function(pactId) {
+  selectPact(pactId);
+  const pact = (PATTO_DATA.trentinoPacts || []).find(p => p.id === pactId);
+  if (pact && pact.url) window.open(pact.url, "_blank", "noopener");
+};
+
 // Funzione globale per evidenziare il patto selezionato sulla mappa e nella lista
-window.selectPact = function(pactId) {
+window.selectPact = function(pactId, noScroll) {
   // Deseleziona tutte le card
   document.querySelectorAll(".pact-item-card").forEach(el => el.classList.remove("selected"));
   // Deseleziona tutti i pin
@@ -519,7 +542,7 @@ window.selectPact = function(pactId) {
   const card = document.getElementById("card-" + pactId);
   if (card) {
     card.classList.add("selected");
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (!noScroll) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   // Seleziona pin

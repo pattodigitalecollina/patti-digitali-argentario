@@ -334,10 +334,10 @@
                 <!-- Fiume Adige (principale asse vallivo N-S) -->
                 <path d="M 299.0 115.4 Q 283.6 144.8 268.2 173.0 T 260.6 217.8 Q 263.1 244.6 264.4 267.7 Q 258.0 298.4 251.6 325.3 Q 238.8 356.0 228.6 382.9 Q 213.2 413.6 203.0 439.2 L 185.0 490.4" class="tn-river-adige" />
 
-                <!-- Fiume Avisio (dalla Val di Fiemme e Val di Cembra all'''Adige a Lavis) -->
+                <!-- Fiume Avisio (dalla Val di Fiemme e Val di Cembra all'Adige a Lavis) -->
                 <path d="M 430.8 128.2 Q 373.2 164.0 309.2 201.1 Q 284.9 208.8 260.6 217.8" class="tn-river-adige" style="opacity:0.38;" />
 
-                <!-- Fiume Noce (dalla Val di Sole e Non all'''Adige a Mezzolombardo) -->
+                <!-- Fiume Noce (dalla Val di Sole e Non all'Adige a Mezzolombardo) -->
                 <path d="M 104.4 119.2 Q 168.4 101.3 228.6 84.6 Q 241.4 132.0 254.2 176.8" class="tn-river-adige" style="opacity:0.38;" />
 
                 <!-- Fiume Brenta (da Caldonazzo lungo la Valsugana verso est) -->
@@ -376,92 +376,99 @@
 
                 <!-- ======== PIN PATTI DIGITALI (Coordinate GPS Geocodificate con Spaziatura Ottimizzata) ======== -->
 
-                <!-- 1. Val di Fiemme — Cavalese -->
-                <g class="tn-pin" id="pin-patto-fiemme" onclick="selectPact('''patto-fiemme''')">
-                  <circle cx="431" cy="128" r="9" class="pin-circle" />
-                  <circle cx="431" cy="128" r="4" class="pin-dot" />
-                  <text x="445" y="124" class="pin-label">Val di Fiemme</text>
-                </g>
-
-                <!-- 2. Rotaliana Königsberg — Mezzolombardo -->
-                <g class="tn-pin" id="pin-patto-rotaliana" onclick="selectPact('''patto-rotaliana''')">
+                <!-- 1. Piana Rotaliana — Mezzolombardo -->
+                <g class="tn-pin" id="pin-patto-rotaliana" onclick="openPact('patto-rotaliana')">
                   <circle cx="254" cy="177" r="9" class="pin-circle" />
                   <circle cx="254" cy="177" r="4" class="pin-dot" />
-                  <text x="239" y="173" class="pin-label" style="text-anchor: end;">Rotaliana Königsberg</text>
+                  <text x="239" y="173" class="pin-label" style="text-anchor: end;">Piana Rotaliana</text>
                 </g>
 
-                <!-- 3. Val di Cembra — Cembra -->
-                <g class="tn-pin" id="pin-patto-cembra" onclick="selectPact('''patto-cembra''')">
+                <!-- 2. Val di Cembra — Cembra -->
+                <g class="tn-pin" id="pin-patto-cembra" onclick="openPact('patto-cembra')">
                   <circle cx="309" cy="201" r="9" class="pin-circle" />
                   <circle cx="309" cy="201" r="4" class="pin-dot" />
                   <text x="324" y="197" class="pin-label">Val di Cembra</text>
                 </g>
 
-                <!-- 4. Gardolo e Meano — Trento Nord -->
-                <g class="tn-pin" id="pin-patto-gardolo-meano" onclick="selectPact('''patto-gardolo-meano''')">
+                <!-- 3. Val Rendena — Pinzolo -->
+                <g class="tn-pin" id="pin-patto-rendena" onclick="openPact('patto-rendena')">
+                  <circle cx="112" cy="209" r="9" class="pin-circle" />
+                  <circle cx="112" cy="209" r="4" class="pin-dot" />
+                  <text x="126" y="205" class="pin-label">Val Rendena</text>
+                </g>
+
+                <!-- 4. Valli di Primiero, Vanoi e Mis — Fiera di Primiero -->
+                <g class="tn-pin" id="pin-patto-primiero" onclick="openPact('patto-primiero')">
+                  <circle cx="540" cy="212" r="9" class="pin-circle" />
+                  <circle cx="540" cy="212" r="4" class="pin-dot" />
+                  <text x="525" y="208" class="pin-label" style="text-anchor: end;">Primiero · Vanoi · Mis</text>
+                </g>
+
+                <!-- 5. Civezzano, Fornace e Albiano -->
+                <g class="tn-pin" id="pin-patto-civezzano" onclick="openPact('patto-civezzano')">
+                  <circle cx="300" cy="234" r="9" class="pin-circle" />
+                  <circle cx="300" cy="234" r="4" class="pin-dot" />
+                  <text x="314" y="230" class="pin-label">Civezzano · Fornace · Albiano</text>
+                </g>
+
+                <!-- 6. Gardolo e Meano — Trento Nord -->
+                <g class="tn-pin" id="pin-patto-gardolo-meano" onclick="openPact('patto-gardolo-meano')">
                   <circle cx="261" cy="241" r="9" class="pin-circle" />
                   <circle cx="261" cy="241" r="4" class="pin-dot" />
                   <text x="246" y="237" class="pin-label" style="text-anchor: end;">Gardolo &amp; Meano</text>
                 </g>
 
-                <!-- 5. Argentario · Comenius — Cognola (Il Nostro Patto!) -->
-                <g class="tn-pin our-pact" id="pin-patto-argentario" onclick="selectPact('''patto-argentario''')">
+                <!-- 7. Argentario · Comenius — Cognola (Il Nostro Patto!) -->
+                <g class="tn-pin our-pact" id="pin-patto-argentario" onclick="openPact('patto-argentario')">
                   <circle cx="276" cy="262" r="14" class="pin-circle active" />
                   <circle cx="276" cy="262" r="6" class="pin-dot active" />
-                  <text x="290" y="252" class="pin-label our-label">Argentario · Comenius</text>
+                  <text x="290" y="256" class="pin-label our-label">Argentario · Comenius</text>
                 </g>
 
-                <!-- 6. Trento 4 — Madonna Bianca / Clarina -->
-                <g class="tn-pin" id="pin-patto-trento4" onclick="selectPact('''patto-trento4''')">
-                  <circle cx="267" cy="286" r="9" class="pin-circle" />
-                  <circle cx="267" cy="286" r="4" class="pin-dot" />
-                  <text x="254" y="304" class="pin-label" style="text-anchor: end;">Trento 4 (Sud)</text>
-                </g>
-
-                <!-- 7. Pergine Valsugana -->
-                <g class="tn-pin" id="pin-patto-pergine" onclick="selectPact('''patto-pergine''')">
+                <!-- 8. Pergine Valsugana -->
+                <g class="tn-pin" id="pin-patto-pergine" onclick="openPact('patto-pergine')">
                   <circle cx="316" cy="273" r="9" class="pin-circle" />
                   <circle cx="316" cy="273" r="4" class="pin-dot" />
                   <text x="324" y="298" class="pin-label">Pergine Valsugana</text>
                 </g>
 
-                <!-- 8. Marzola — Collina Est / Vigolana (In Avvio) -->
-                <g class="tn-pin starting-pin" id="pin-patto-marzola" onclick="selectPact('''patto-marzola''')">
+                <!-- 9. Marzola — Collina Est / Vigolana (In Avvio) -->
+                <g class="tn-pin starting-pin" id="pin-patto-marzola" onclick="openPact('patto-marzola')">
                   <circle cx="285" cy="295" r="9" class="pin-circle starting" />
                   <circle cx="285" cy="295" r="4" class="pin-dot starting" />
                   <text x="296" y="318" class="pin-label starting-label">Marzola (In avvio)</text>
                 </g>
 
-                <!-- 9. Valle dei Laghi — Vezzano -->
-                <g class="tn-pin" id="pin-patto-laghi" onclick="selectPact('''patto-laghi''')">
-                  <circle cx="211" cy="281" r="9" class="pin-circle" />
-                  <circle cx="211" cy="281" r="4" class="pin-dot" />
-                  <text x="196" y="277" class="pin-label" style="text-anchor: end;">Valle dei Laghi</text>
-                </g>
-
                 <!-- 10. Bassa Valsugana e Tesino — Borgo Valsugana -->
-                <g class="tn-pin" id="pin-patto-bassavalsugana" onclick="selectPact('''patto-bassavalsugana''')">
+                <g class="tn-pin" id="pin-patto-bassavalsugana" onclick="openPact('patto-bassavalsugana')">
                   <circle cx="413" cy="280" r="9" class="pin-circle" />
                   <circle cx="413" cy="280" r="4" class="pin-dot" />
                   <text x="427" y="275" class="pin-label">Bassa Valsugana &amp; Tesino</text>
                 </g>
 
                 <!-- 11. Rovereto — Vallagarina -->
-                <g class="tn-pin" id="pin-patto-rovereto" onclick="selectPact('''patto-rovereto''')">
+                <g class="tn-pin" id="pin-patto-rovereto" onclick="openPact('patto-rovereto')">
                   <circle cx="230" cy="382" r="12" class="pin-circle pulse" />
                   <circle cx="230" cy="382" r="5" class="pin-dot highlight" />
                   <text x="245" y="378" class="pin-label bold">Rovereto (Evento!)</text>
                 </g>
 
-                <!-- 12. Alto Garda — Arco e Riva del Garda -->
-                <g class="tn-pin" id="pin-patto-altogarda" onclick="selectPact('''patto-altogarda''')">
-                  <circle cx="161" cy="364" r="10" class="pin-circle" />
+                <!-- 12. Brentonico — Altopiano -->
+                <g class="tn-pin" id="pin-patto-brentonico" onclick="openPact('patto-brentonico')">
+                  <circle cx="196" cy="425" r="9" class="pin-circle" />
+                  <circle cx="196" cy="425" r="4" class="pin-dot" />
+                  <text x="210" y="429" class="pin-label">Brentonico</text>
+                </g>
+
+                <!-- 13. Arco — Alto Garda -->
+                <g class="tn-pin" id="pin-patto-arco" onclick="openPact('patto-arco')">
+                  <circle cx="161" cy="364" r="9" class="pin-circle" />
                   <circle cx="161" cy="364" r="4" class="pin-dot" />
-                  <text x="146" y="368" class="pin-label" style="text-anchor: end;">Alto Garda (Arco/Riva)</text>
+                  <text x="146" y="368" class="pin-label" style="text-anchor: end;">Arco</text>
                 </g>
 
               </svg>
-              <div class="map-hint">Tocca o clicca sui punti per visualizzare i dettagli del patto</div>
+              <div class="map-hint">Clicca su un punto o su un patto dell'elenco per aprire la sua pagina su pattidigitali.it</div>
             </div>
           </div>
 
@@ -469,7 +476,7 @@
           <div class="trentino-pacts-card">
             <div class="trentino-pacts-header">
               <span class="map-badge-status" style="background: rgba(247,172,52,0.15); color: var(--amber); border-color: rgba(247,172,52,0.3);">Comunità Attive</span>
-              <h4>I 12 Patti in Trentino</h4>
+              <h4>I 13 Patti in Trentino</h4>
             </div>
             <div class="trentino-pacts-list" id="trentinoPactsContainer">
               <!-- Popolato dinamicamente da app.js -->

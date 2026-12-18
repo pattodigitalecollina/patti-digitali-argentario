@@ -2091,6 +2091,26 @@ textarea.form-control {
   line-height: 1.35;
 }
 
+/* Card che rimanda alla pagina del patto su pattidigitali.it */
+.pact-item-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.pact-item-more {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--sky);
+  opacity: 0.85;
+}
+
+.pact-item-link:hover .pact-item-more,
+.pact-item-link:focus-visible .pact-item-more {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 .pact-item-desc {
   display: none !important;
 }
